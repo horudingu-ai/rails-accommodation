@@ -1,8 +1,11 @@
 <h1><%= @room.name %></h1>
 <p><%= @room.description %></p>
 
-<% if @room.image&.attached? %>
-  <%= image_tag @room.image, size: "300x300" %>
+
+<% if @room.image.attached? %>
+  <%= image_tag @room.image, size: "200x200" %>
+<% elsif @room.user.icon.attached? %>
+  <%= image_tag @room.user.icon, size: "200x200" %>
 <% else %>
-  画像なし
+  <%= image_tag "default_room.png", size: "200x200" %>
 <% end %>
