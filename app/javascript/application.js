@@ -1,11 +1,21 @@
-
 import "@hotwired/turbo-rails"
-import Rails from "@rails/ujs"
-Rails.start()
-
 import "controllers"
 
+// Turbo対応イベント
+document.addEventListener("turbo:load", () => {
+  const toggle = document.querySelector("[data-dropdown-toggle]");
+  const menuWrapper = toggle?.closest(".user-menu");
 
-// Configure your import map in config/importmap.rb. Read more: https://github.com/rails/importmap-rails
-import "@hotwired/turbo-rails"
+  if (!toggle || !menuWrapper) return;
 
+  toggle.addEventListener("click", (e) => {
+    e.preventDefault();
+    menuWrapper.classList.toggle("open");
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!menuWrapper.contains(e.target)) {
+      menuWrapper.classList.remove("open");
+    }
+  });
+});

@@ -11,40 +11,43 @@
   </head>
 
   <body>
-    <%# ------------------------- %>
-    <%# ヘッダー（ログインページ以外に表示） %>
     <% unless controller_name == "users" && action_name == "login_form" %>
-      <header style="padding: 10px; border-bottom: 1px solid #ccc;">
+      <header>
         <% if logged_in? %>
-          <%= user_icon_tag(current_user, size: "30x30") %>
-          <div class="dropdown">
-            <a href="#" class="dropdown-toggle"><%= current_user.name %></a>
+          <div class="user-menu">
+            <%= user_icon_tag(current_user, size: "30x30") %>
+
+            <a href="#" class="user-name" data-dropdown-toggle>
+              <%= current_user.name %> ▼
+            </a>
+
             <div class="dropdown-menu">
-              <%= link_to "プロフィール", user_path(current_user) %><br>
-              <%= link_to "アカウント編集", edit_user_path(current_user) %><br>
-              <%= link_to "ログアウト", logout_path,
-                            method: :delete,
-                            data: { confirm: "ログアウトしますか？" } %><br>
-              <%= link_to "施設登録", new_room_path %><br>
-              <%= link_to "施設検索", search_rooms_path, class: "btn btn-primary" %>
+              <%= link_to "プロフィール", user_path(current_user) %>
+              <%= link_to "アカウント編集", edit_user_path(current_user) %>
+              <%= link_to "施設登録", new_room_path %>
                <%= link_to "予約一覧", reservations_path %>
+              <%= link_to "施設検索", search_rooms_path %>
+              <%= link_to "ログアウト", logout_path,
+                    method: :delete,
+                    data: { confirm: "ログアウトしますか？" } %>
             </div>
           </div>
         <% else %>
-          <%= link_to "ログイン", login_path, class: "btn btn-outline-primary" %>
-          <%= link_to "新規登録", new_user_path, class: "btn btn-primary" %>
+          <%= link_to "ログイン", login_path %>
+          <%= link_to "新規登録", new_user_path %>
         <% end %>
       </header>
     <% end %>
 
-    <%# ------------------------- %>
-    <%# フラッシュメッセージ %>
-    <% flash.each do |key, message| %>
-      <p class="<%= key %>"><%= message %></p>
+    <% if notice %>
+      <p class="notice"><%= notice %></p>
     <% end %>
 
-    <%# ------------------------- %>
-    <%# ページ固有のコンテンツ %>
+    <% if alert %>
+      <p class="alert"><%= alert %></p>
+    <% end %>
+
     <%= yield %>
   </body>
 </html>
+
