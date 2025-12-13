@@ -1,5 +1,5 @@
 class RoomsController < ApplicationController
-  before_action :require_login, only: [:index, :new, :create]
+  before_action :require_login, only: [:index, :new, :show, :create]
 
   def index
     @rooms = current_user.rooms.order(created_at: :desc)

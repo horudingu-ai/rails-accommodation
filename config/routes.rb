@@ -1,12 +1,15 @@
 Rails.application.routes.draw do
-  # ルートはログイン画面に
+  # ルート
   root "users#login_form"
 
   # ユーザー登録
   get  "/signup", to: "users#new",    as: "new_user"
   post "/signup", to: "users#create", as: "users"
 
-  # ログイン（UsersControllerで処理）
+  # ユーザー個別ページや編集を追加
+  resources :users, only: [:show, :edit, :update]
+
+  # ログイン・ログアウト
   get    "/login",  to: "users#login_form", as: "login"
   post   "/login",  to: "users#login"
   delete "/logout", to: "users#logout",   as: "logout"
@@ -18,6 +21,5 @@ Rails.application.routes.draw do
     end
   end
 
-  # reservations
   resources :reservations
 end
