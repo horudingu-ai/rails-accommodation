@@ -33,11 +33,12 @@ class UsersController < ApplicationController
     end
   end
 
-  # ログアウト処理
-  def logout
-    session[:user_id] = nil
-    redirect_to login_path, notice: "ログアウトしました"
-  end
+ 
+def logout
+  reset_session           # または session[:user_id] = nil
+  redirect_to root_path, notice: "ログアウトしました"
+end
+
 
   # プロフィール表示
   def show

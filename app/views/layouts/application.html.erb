@@ -27,9 +27,8 @@
               <%= link_to "施設登録", new_room_path %>
                <%= link_to "予約一覧", reservations_path %>
               <%= link_to "施設検索", search_rooms_path %>
-              <%= link_to "ログアウト", logout_path,
-                    method: :delete,
-                    data: { confirm: "ログアウトしますか？" } %>
+              <%= link_to "ログアウト", logout_path, method: :delete, data: { confirm: "ログアウトしますか？" } %>
+
             </div>
           </div>
         <% else %>
