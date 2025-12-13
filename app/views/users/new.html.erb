@@ -1,0 +1,29 @@
+<h1>新規登録</h1>
+
+<%= form_with model: @user, local: true do |f| %>
+  <p>
+    <%= f.label :name, "ユーザー名" %><br>
+    <%= f.text_field :name, required: true %>
+  </p>
+
+  <p>
+    <%= f.label :email, "メールアドレス" %><br>
+    <%= f.email_field :email, required: true %>
+  </p>
+
+  <p>
+    <%= f.label :password, "パスワード" %><br>
+    <%= f.password_field :password, required: true %>
+  </p>
+
+  <p>
+    <%= f.label :password_confirmation, "パスワード確認" %><br>
+    <%= f.password_field :password_confirmation, required: true %>
+  </p>
+
+  <p>
+    <%= f.submit "登録する" %>
+  </p>
+<% end %>
+
+<p>すでにアカウントをお持ちの方は <%= link_to "ログイン", login_path %> へ</p>

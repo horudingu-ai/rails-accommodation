@@ -1,23 +1,52 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Stay Matcher" %></title>
+    <title>StayMatcher</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="apple-mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
-    <%= yield :head %>
-
-    <link rel="manifest" href="/manifest.json">
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
+    <%# ------------------------- %>
+    <%# ヘッダー（ログインページ以外に表示） %>
+    <% unless controller_name == "sessions" && action_name == "new" %>
+      <header>
+        <% if logged_in? %>
+          <%= user_icon_tag(current_user, size: "30x30") %>
+          <div class="dropdown">
+            <a href="#" class="dropdown-toggle"><%= current_user.name %></a>
+            <div class="dropdown-menu">
+              <%= link_to "プロフィール", user_path(current_user) %>
+              <%= link_to "アカウント編集", edit_user_path(current_user) %>
+              <%= link_to "ログアウト", logout_path,
+                            method: :delete,
+                            data: { confirm: "ログアウトしますか？" } %>
+              <%= link_to "施設登録", new_room_path %>
+              <%= link_to "施設検索", search_rooms_path, class: "btn btn-primary" %>
+            </div>
+          </div>
+        <% else %>
+          <%= link_to "ログイン", login_path %>
+          <%= link_to "新規登録", new_user_path %>
+        <% end %>
+      </header>
+    <% end %>
+
+    <%# ------------------------- %>
+    <%# フラッシュメッセージ %>
+    <% if notice %>
+      <p class="notice"><%= notice %></p>
+    <% end %>
+    <% if alert %>
+      <p class="alert"><%= alert %></p>
+    <% end %>
+
+    <%# ------------------------- %>
+    <%# ページ固有のコンテンツ %>
     <%= yield %>
   </body>
 </html>

@@ -1,0 +1,41 @@
+<h1>プロフィール編集</h1>
+
+<div style="max-width: 600px; margin: auto;">
+
+  <%= form_with model: @user, local: true do |f| %>
+
+    <!-- アイコン画像 -->
+    <div>
+      <p><strong>アイコン画像</strong></p>
+      <% if @user.icon.attached? %>
+        <%= image_tag @user.icon, width: 120, height: 120, style: "border-radius: 50%;" %>
+      <% else %>
+        <p>※ まだプロフィール画像がありません</p>
+      <% end %>
+
+      <%= f.file_field :icon %>
+    </div>
+
+    <hr>
+
+    <!-- 名前 -->
+    <div>
+      <p><strong>名前</strong></p>
+      <%= f.text_field :name, class: "form-control", style: "width: 100%;" %>
+    </div>
+
+    <hr>
+
+    <!-- 自己紹介 -->
+    <div>
+      <p><strong>自己紹介</strong></p>
+      <%= f.text_area :introduction, rows: 5, style: "width: 100%;" %>
+    </div>
+
+    <hr>
+
+    <%= f.submit "更新する", 
+          style: "padding:10px 15px; background:#28a745; color:white; border-radius:5px; border:none;" %>
+
+  <% end %>
+</div>

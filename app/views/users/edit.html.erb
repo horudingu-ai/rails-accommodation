@@ -1,0 +1,25 @@
+<h1>アカウント情報の編集</h1>
+
+<%= form_with model: @user, url: update_account_path, local: true do |f| %>
+
+  <div>
+    <%= f.label :email, "メールアドレス" %><br>
+    <%= f.email_field :email %>
+  </div>
+
+  <div>
+    <%= f.label :password, "新しいパスワード" %><br>
+    <%= f.password_field :password %>
+    <p>※変更しない場合は空欄のままでOK</p>
+  </div>
+
+  <div>
+    <%= f.label :password_confirmation, "パスワード確認" %><br>
+    <%= f.password_field :password_confirmation %>
+  </div>
+
+  <div>
+    <%= f.submit "更新する" %>
+  </div>
+
+<% end %>
