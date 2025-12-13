@@ -6,7 +6,7 @@ Rails.application.routes.draw do
   get  "/signup", to: "users#new",    as: "new_user"
   post "/signup", to: "users#create", as: "users"
 
-  # ユーザー個別ページや編集を追加
+  # ユーザー個別ページや編集
   resources :users, only: [:show, :edit, :update]
 
   # ログイン・ログアウト
@@ -14,12 +14,16 @@ Rails.application.routes.draw do
   post   "/login",  to: "users#login"
   delete "/logout", to: "users#logout",   as: "logout"
 
-  # rooms
+  # rooms + nested reservations
   resources :rooms, only: [:index, :show, :new, :create] do
     collection do
       get :search
     end
+    resources :reservations, only: [:new, :create]
   end
 
-  resources :reservations
+  # 独立した予約一覧・詳細ページ
+  resources :reservations, only: [:index, :show]
 end
+
+

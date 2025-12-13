@@ -1,0 +1,25 @@
+<h1>施設予約</h1>
+
+<p><strong>施設名:</strong> <%= @room.name %></p>
+<p><strong>料金:</strong> <%= @room.price %>円 / 1人1泊</p>
+
+<%= form_with model: [@room, @reservation], local: true do |f| %>
+  <div>
+    <%= f.label :check_in, "チェックイン日" %><br>
+    <%= f.date_field :check_in %>
+  </div>
+
+  <div>
+    <%= f.label :check_out, "チェックアウト日" %><br>
+    <%= f.date_field :check_out %>
+  </div>
+
+  <div>
+    <%= f.label :guests, "人数" %><br>
+    <%= f.number_field :guests, min: 1 %>
+  </div>
+
+  <div>
+    <%= f.submit "予約する" %>
+  </div>
+<% end %>

@@ -1,0 +1,34 @@
+<h1>マイ予約一覧</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>画像</th>
+      <th>施設名</th>
+      <th>紹介文</th>
+      <th>合計料金</th>
+      <th>チェックイン日</th>
+      <th>チェックアウト日</th>
+      <th>予約日時</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @reservations.each do |r| %>
+      <tr>
+        <td>
+          <% if r.room.image.attached? %>
+            <%= image_tag r.room.image, size: "100x100" %>
+          <% else %>
+            画像なし
+          <% end %>
+        </td>
+        <td><%= r.room.name %></td>
+        <td><%= r.room.detail %></td>
+        <td><%= r.total_price %>円</td>
+        <td><%= r.check_in %></td>
+        <td><%= r.check_out %></td>
+        <td><%= r.created_at.strftime("%Y-%m-%d %H:%M") %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
