@@ -1,16 +1,23 @@
-# app/models/reservation.rb
 class Reservation < ApplicationRecord
   belongs_to :user
   belongs_to :room
 
-  # バリデーション
+  # ===== バリデーション =====
   validates :check_in, presence: true
   validates :check_out, presence: true
   validates :guests, presence: true, numericality: { greater_than_or_equal_to: 1 }
-  validate  :check_in_cannot_be_in_the_past
-  validate  :check_out_after_check_in
 
+  validate :check_in_cannot_be_in_the_past
+  validate :check_out_after_check_in
+
+  # ===== 合計金額計算 =====
   before_save :calculate_total_price
+
+  # ===== 宿泊日数 =====
+  def nights
+    return 0 unless check_in && check_out
+    (check_out - check_in).to_i
+  end
 
   private
 
@@ -27,9 +34,9 @@ class Reservation < ApplicationRecord
   end
 
   def calculate_total_price
-    if check_in && check_out && guests
-      nights = (check_out - check_in).to_i
-      self.total_price = room.price * guests * nights
-    end
+    return unless check_in && check_out && guests
+
+    self.total_price = room.price * guests * nights
   end
 end
+
