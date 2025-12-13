@@ -1,6 +1,6 @@
 <h1>施設一覧</h1>
 
-<%= link_to "新しい施設を登録", new_room_path %>
+<%= link_to "新しい施設を登録", new_room_path, class: "btn btn-primary" %>
 
 <table>
   <thead>
@@ -18,13 +18,13 @@
       <tr>
         <td>
           <% if room.image&.attached? %>
-            <%= image_tag room.image, size: "100x100" %>
+            <%= image_tag room.image, style: "width:100px; height:100px; object-fit:cover;" %>
           <% else %>
             画像なし
           <% end %>
         </td>
         <td><%= link_to room.name, room_path(room) %></td>
-        <td><%= room.description %></td>
+        <td><%= room.detail %></td>
         <td><%= number_to_currency(room.price, unit: "¥") %></td>
         <td><%= room.created_at.to_date %></td>
         <td><%= link_to "詳細", room_path(room) %></td>

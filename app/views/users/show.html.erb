@@ -4,21 +4,20 @@
 
   <%= form_with model: @user, local: true do |f| %>
 
-    <!-- アイコン画像 -->
-    <div>
-      <p><strong>アイコン画像</strong></p>
+    <h2><%= @user.name %>のプロフィール</h2>
+
+    <div style="text-align: center; margin-bottom: 20px;">
       <% if @user.icon.attached? %>
         <%= image_tag @user.icon, width: 120, height: 120, style: "border-radius: 50%;" %>
       <% else %>
         <p>※ まだプロフィール画像がありません</p>
       <% end %>
-
-      <%= f.file_field :icon %>
+      <br>
+      <%= f.file_field :icon, class: "form-control-file" %>
     </div>
 
     <hr>
 
-    <!-- 名前 -->
     <div>
       <p><strong>名前</strong></p>
       <%= f.text_field :name, class: "form-control", style: "width: 100%;" %>
@@ -26,16 +25,17 @@
 
     <hr>
 
-    <!-- 自己紹介 -->
     <div>
       <p><strong>自己紹介</strong></p>
-      <%= f.text_area :introduction, rows: 5, style: "width: 100%;" %>
+      <%= f.text_area :introduction, rows: 5, class: "form-control", style: "width: 100%;" %>
     </div>
 
     <hr>
 
-    <%= f.submit "更新する", 
-          style: "padding:10px 15px; background:#28a745; color:white; border-radius:5px; border:none;" %>
+    <div style="text-align: center; margin-top: 20px;">
+      <%= f.submit "更新する", 
+            style: "padding:10px 15px; background:#28a745; color:white; border-radius:5px; border:none;" %>
+    </div>
 
   <% end %>
 </div>
