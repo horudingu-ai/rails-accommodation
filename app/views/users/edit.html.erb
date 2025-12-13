@@ -1,6 +1,10 @@
 <h1>アカウント情報の編集</h1>
 
-<%= form_with model: @user, url: update_account_path, local: true do |f| %>
+<%= form_with model: @user, local: true do |f| %>
+  <div>
+    <%= f.label :name, "名前" %><br>
+    <%= f.text_field :name %>
+  </div>
 
   <div>
     <%= f.label :email, "メールアドレス" %><br>
@@ -8,9 +12,8 @@
   </div>
 
   <div>
-    <%= f.label :password, "新しいパスワード" %><br>
+    <%= f.label :password, "パスワード" %><br>
     <%= f.password_field :password %>
-    <p>※変更しない場合は空欄のままでOK</p>
   </div>
 
   <div>
@@ -19,7 +22,11 @@
   </div>
 
   <div>
-    <%= f.submit "更新する" %>
+    <%= f.label :icon, "プロフィール画像" %><br>
+    <%= f.file_field :icon %>
   </div>
 
+  <div>
+    <%= f.submit "更新" %>
+  </div>
 <% end %>
