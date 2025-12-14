@@ -17,8 +17,11 @@ class SessionsController < ApplicationController
     end
   end
 
+  
   def destroy
-    session.delete(:user_id)
-    redirect_to login_path, notice: "ログアウトしました"
+    # セッションからユーザーIDを削除
+    session[:user_id] = nil
+    # ログアウト後はトップページ（例：/rooms）へリダイレクト
+    redirect_to rooms_path, notice: "ログアウトしました"
   end
 end

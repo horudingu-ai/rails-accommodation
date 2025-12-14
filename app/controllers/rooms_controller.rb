@@ -1,18 +1,23 @@
 class RoomsController < ApplicationController
-  before_action :require_login, only: [:index, :new, :show, :create]
+  # 新規作成と登録のみログイン必須
+  before_action :require_login, only: [:new, :create]
 
+  # 全ての部屋を表示（全員公開）
   def index
-    @rooms = current_user.rooms.order(created_at: :desc)
+    @rooms = Room.all.order(created_at: :desc)
   end
 
+  # 詳細ページ
   def show
     @room = Room.find(params[:id])
   end
 
+  # 新規作成フォーム
   def new
     @room = current_user.rooms.new
   end
 
+  # 作成処理
   def create
     @room = current_user.rooms.new(room_params)
     if @room.save
@@ -22,12 +27,10 @@ class RoomsController < ApplicationController
     end
   end
 
+  # 検索
   def search
     @rooms = Room.all
-
-    if params[:area].present?
-      @rooms = @rooms.where("address LIKE ?", "%#{params[:area]}%")
-    end
+    @rooms = @rooms.where("address LIKE ?", "%#{params[:area]}%") if params[:area].present?
 
     if params[:keyword].present?
       keyword = "%#{params[:keyword]}%"
@@ -43,3 +46,4 @@ class RoomsController < ApplicationController
     params.require(:room).permit(:name, :detail, :price, :address, :image)
   end
 end
+

@@ -12,7 +12,9 @@ Rails.application.routes.draw do
   # ログイン・ログアウト
   get    "/login",  to: "users#login_form", as: "login"
   post   "/login",  to: "users#login"
-  delete "/logout", to: "users#logout", as: "logout"
+ 
+delete '/logout', to: 'sessions#destroy', as: 'logout'
+
 
   # rooms + nested reservations
   resources :rooms, only: [:index, :show, :new, :create] do
@@ -24,4 +26,6 @@ Rails.application.routes.draw do
 
   # 独立した予約一覧・詳細ページ
   resources :reservations, only: [:index, :show]
+
+
 end
