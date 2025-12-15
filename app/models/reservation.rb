@@ -21,22 +21,27 @@ class Reservation < ApplicationRecord
 
   private
 
+  # チェックイン日は本日以降（日本時間対応）
   def check_in_cannot_be_in_the_past
-    if check_in.present? && check_in < Date.today
+    return if check_in.nil?
+
+    if check_in < Date.current
       errors.add(:check_in, "は本日以降の日付を選択してください")
     end
   end
 
+  # チェックアウト日はチェックイン日より後
   def check_out_after_check_in
-    if check_in.present? && check_out.present? && check_out <= check_in
+    return if check_in.nil? || check_out.nil?
+
+    if check_out <= check_in
       errors.add(:check_out, "はチェックイン日より後の日付を選択してください")
     end
   end
 
   def calculate_total_price
-    return unless check_in && check_out && guests
+    return unless check_in && check_out && guests && room
 
     self.total_price = room.price * guests * nights
   end
 end
-
