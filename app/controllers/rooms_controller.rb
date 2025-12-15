@@ -10,6 +10,7 @@ class RoomsController < ApplicationController
   # 詳細ページ
   def show
     @room = Room.find(params[:id])
+    
   end
 
   # 新規作成フォーム

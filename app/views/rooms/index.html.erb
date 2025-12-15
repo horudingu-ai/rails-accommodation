@@ -8,7 +8,7 @@
       <th>紹介文</th>
       <th>料金 (/日)</th>
       <th>作成日</th>
-      <th>予約</th>
+      <th>詳細</th>
     </tr>
   </thead>
 
@@ -33,7 +33,10 @@
         <td><%= room.created_at.to_date %></td>
 
         <td>
-          <%= link_to "予約する", new_room_reservation_path(room) %>
+         <td>
+  <%= link_to "詳細", room_path(room), class: "detail-btn" %>
+</td>
+
         </td>
       </tr>
     <% end %>

@@ -18,7 +18,11 @@ class UsersController < ApplicationController
   end
 
   # ログインフォーム
-  def login_form; end
+def login_form
+  # すでにログインしていたら施設一覧ページへリダイレクト
+  redirect_to rooms_path if logged_in?
+end
+
 
   # ログイン処理
   def login
@@ -34,9 +38,11 @@ class UsersController < ApplicationController
 
   # ログアウト
   def logout
-    reset_session
-    redirect_to root_path, notice: "ログアウトしました"
-  end
+  reset_session
+  # ログアウト後はログインページではなく施設一覧ページへ
+  redirect_to rooms_path, notice: "ログアウトしました"
+end
+
 
   # プロフィール表示
   def show
@@ -70,3 +76,4 @@ class UsersController < ApplicationController
     redirect_to login_path, alert: "ログインしてください" unless logged_in?
   end
 end
+
