@@ -1,7 +1,5 @@
 <h1>施設一覧</h1>
 
-<%= link_to "新しい施設を登録", new_room_path, class: "btn btn-primary" %>
-
 <table>
   <thead>
     <tr>
@@ -10,9 +8,10 @@
       <th>紹介文</th>
       <th>料金 (/日)</th>
       <th>作成日</th>
-      <th>詳細</th>
+      <th>予約</th>
     </tr>
   </thead>
+
   <tbody>
     <% @rooms.each do |room| %>
       <tr>
@@ -23,11 +22,19 @@
             画像なし
           <% end %>
         </td>
-        <td><%= link_to room.name, room_path(room) %></td>
+
+        <!-- ★施設名クリック → 予約ページ -->
+        <td>
+          <%= link_to room.name, new_room_reservation_path(room) %>
+        </td>
+
         <td><%= room.detail %></td>
         <td><%= number_to_currency(room.price, unit: "¥") %></td>
         <td><%= room.created_at.to_date %></td>
-        <td><%= link_to "詳細", room_path(room) %></td>
+
+        <td>
+          <%= link_to "予約する", new_room_reservation_path(room) %>
+        </td>
       </tr>
     <% end %>
   </tbody>

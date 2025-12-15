@@ -12,24 +12,23 @@ class ReservationsController < ApplicationController
 
   # ===== 予約フォーム =====
   def new
-    @reservation = @room.reservations.new
+    @reservation = @room.reservations.build
   end
 
   # ===== 予約作成 =====
- def create
-  @reservation = @room.reservations.new(reservation_params)
-  @reservation.user = current_user
-  @reservation.confirmed_at = Time.current
+  def create
+    @reservation = @room.reservations.build(reservation_params)
+    @reservation.user = current_user
+    @reservation.confirmed_at = Time.current
 
-  if @reservation.save
-    redirect_to reservations_path, notice: "予約が完了しました"
-  else
-    render :new, status: :unprocessable_entity
+    if @reservation.save
+      redirect_to reservations_path, notice: "予約が完了しました"
+    else
+      render :new, status: :unprocessable_entity
+    end
   end
-end
 
-
-  # ===== 予約詳細（確認ページ） =====
+  # ===== 予約詳細 =====
   def show
   end
 
@@ -47,3 +46,4 @@ end
     params.require(:reservation).permit(:check_in, :check_out, :guests)
   end
 end
+

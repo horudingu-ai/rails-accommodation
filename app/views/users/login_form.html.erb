@@ -1,19 +1,25 @@
 <h1>ログイン</h1>
 
 <%= form_with url: login_path, local: true do |f| %>
-  <p>
-    <%= f.label :email, "メールアドレス" %><br>
-    <%= f.email_field :email, required: true %>
-  </p>
+  <div>
+    <%= label_tag :email, "メールアドレス" %><br>
+    <%= text_field_tag :email %>
+  </div>
 
-  <p>
-    <%= f.label :password, "パスワード" %><br>
-    <%= f.password_field :password, required: true %>
-  </p>
+  <div>
+    <%= label_tag :password, "パスワード" %><br>
+    <%= password_field_tag :password %>
+  </div>
 
-  <p>
-    <%= f.submit "ログイン" %>
-  </p>
+  <div>
+    <%= submit_tag "ログイン" %>
+  </div>
 <% end %>
 
-<p>まだアカウントをお持ちでない方は <%= link_to "新規登録", new_user_path %> へ</p>
+<hr>
+
+<p>
+  まだアカウントをお持ちでない方は
+  <%= link_to "新規登録", signup_path %>
+</p>
+

@@ -1,22 +1,20 @@
 Rails.application.routes.draw do
-  # ルート（アプリ起動時はログインフォーム）
+  # ルート
   root "users#login_form"
 
-  # ユーザー登録
-  get  "/signup", to: "users#new",    as: "new_user"
-  post "/signup", to: "users#create", as: "users"
-
-  # ユーザー個別ページや編集
-  resources :users, only: [:show, :edit, :update]
+# ユーザー登録
+get  "/signup", to: "users#new"
+post "/signup", to: "users#create"
 
   # ログイン・ログアウト
   get    "/login",  to: "users#login_form", as: "login"
   post   "/login",  to: "users#login"
- 
-delete '/logout', to: 'sessions#destroy', as: 'logout'
+  delete "/logout", to: "users#logout", as: "logout"
 
+  # ユーザー
+  resources :users, only: [:show, :edit, :update]
 
-  # rooms + nested reservations
+  # rooms
   resources :rooms, only: [:index, :show, :new, :create] do
     collection do
       get :search
@@ -24,8 +22,6 @@ delete '/logout', to: 'sessions#destroy', as: 'logout'
     resources :reservations, only: [:new, :create]
   end
 
-  # 独立した予約一覧・詳細ページ
+  # 予約一覧・詳細
   resources :reservations, only: [:index, :show]
-
-
 end

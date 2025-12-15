@@ -18,8 +18,7 @@ class UsersController < ApplicationController
   end
 
   # ログインフォーム
-  def login_form
-  end
+  def login_form; end
 
   # ログイン処理
   def login
@@ -33,12 +32,11 @@ class UsersController < ApplicationController
     end
   end
 
- 
-def logout
-  reset_session           # または session[:user_id] = nil
-  redirect_to root_path, notice: "ログアウトしました"
-end
-
+  # ログアウト
+  def logout
+    reset_session
+    redirect_to root_path, notice: "ログアウトしました"
+  end
 
   # プロフィール表示
   def show
@@ -62,20 +60,13 @@ end
 
   private
 
- def user_params
-  params.require(:user).permit(:name, :email, :icon)
-end
-
-
-  # ログインしていない場合はログイン画面にリダイレクト
-  def require_login
-    unless logged_in?
-      redirect_to login_path, alert: "ログインしてください"
-    end
+  # Strong Parameters
+  def user_params
+    params.require(:user).permit(:name, :email, :password, :icon)
   end
-def user_params
-  params.require(:user).permit(:name, :email, :icon)
-end
 
-  # ヘルパーで current_user を取得する場合は application_controller.rb に定義済み想定
+  # ログイン必須
+  def require_login
+    redirect_to login_path, alert: "ログインしてください" unless logged_in?
+  end
 end
