@@ -1,28 +1,32 @@
-/*
- * This is a manifest file that'll be compiled into application.css, which will include all the files
- * listed below.
- *
- * Any CSS (and SCSS, if configured) file within this directory, lib/assets/stylesheets, or any plugin's
- * vendor/assets/stylesheets directory can be referenced here using a relative path.
- *
- * You're free to add application-wide styles to this file and they'll appear at the bottom of the
- * compiled file so the styles you add here take precedence over styles defined in any other CSS
- * files in this directory. Styles in this file should be added after the last require_* statement.
- * It is generally better to create a new file per style scope.
- *
- *= require_tree .
- *= require_self
- */
+/* ===== ユーザードロップダウン ===== */
+
 .user-menu {
   position: relative;
   display: inline-block;
 }
 
-.user-name {
+/* アイコン＋名前 */
+.user-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   cursor: pointer;
+}
+
+/* ユーザー名 */
+.user-name {
   text-decoration: none;
 }
 
+/* アイコン */
+.user-icon {
+  width: 30px;
+  height: 30px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* ドロップダウン */
 .dropdown-menu {
   display: none;
   position: absolute;
@@ -34,6 +38,7 @@
   z-index: 1000;
 }
 
+/* メニューリンク */
 .dropdown-menu a {
   display: block;
   padding: 8px 12px;
@@ -45,7 +50,29 @@
   background: #f0f0f0;
 }
 
-/* 🔑 開いたとき */
-.user-menu.open .dropdown-menu {
+/* hoverで表示 */
+.user-menu:hover .dropdown-menu {
   display: block;
+}
+/* ===== ヘッダー ===== */
+.header {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+}
+
+/* ロゴは左 */
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* ナビを右端へ */
+.header nav {
+  margin-left: auto;
+}
+
+/* ユーザーメニュー */
+.user-menu {
+  position: relative;
 }

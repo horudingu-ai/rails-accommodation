@@ -62,10 +62,10 @@ end
 
   private
 
-  # Strong Parameters
-  def user_params
-    params.require(:user).permit(:name, :email, :password, :password_confirmation, :icon)
-  end
+ def user_params
+  params.require(:user).permit(:name, :email, :icon)
+end
+
 
   # ログインしていない場合はログイン画面にリダイレクト
   def require_login
@@ -73,6 +73,9 @@ end
       redirect_to login_path, alert: "ログインしてください"
     end
   end
+def user_params
+  params.require(:user).permit(:name, :email, :icon)
+end
 
   # ヘルパーで current_user を取得する場合は application_controller.rb に定義済み想定
 end

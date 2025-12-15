@@ -3,7 +3,7 @@ class User < ApplicationRecord
   has_secure_password
 
   # プロフィールアイコン
-  has_one_attached :icon 
+  has_one_attached :icon
 
   # バリデーション
   validates :email, presence: true, uniqueness: true

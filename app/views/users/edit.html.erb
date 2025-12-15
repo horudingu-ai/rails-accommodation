@@ -21,10 +21,11 @@
     <%= f.password_field :password_confirmation %>
   </div>
 
-  <div>
-    <%= f.label :icon, "プロフィール画像" %><br>
-    <%= f.file_field :icon %>
-  </div>
+ <div class="field">
+  <%= f.label :icon, "プロフィール画像" %><br>
+  <%= f.file_field :icon, accept: "image/*" %>
+</div>
+
 
   <div>
     <%= f.submit "更新" %>
