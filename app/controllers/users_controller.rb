@@ -2,13 +2,13 @@ class UsersController < ApplicationController
   before_action :require_login, only: [:show, :edit, :update]
 
   # 新規登録フォーム
-  def new
+   def new
     @user = User.new
   end
 
   # ユーザー登録処理
   def create
-    @user = User.new(user_params)
+   @user = User.new(user_params)  
     if @user.save
       session[:user_id] = @user.id
       redirect_to rooms_path, notice: "登録成功！ログインしました"
@@ -57,7 +57,7 @@ end
   # プロフィール更新処理
   def update
     @user = current_user
-    if @user.update(user_params)
+     if @user.update(user_params)  
       redirect_to user_path(@user), notice: "プロフィールを更新しました"
     else
       render :edit, status: :unprocessable_entity
@@ -66,10 +66,12 @@ end
 
   private
 
-  # Strong Parameters
-  def user_params
-    params.require(:user).permit(:name, :email, :password, :icon)
-  end
+
+# Strong Parameters
+def user_params
+  params.require(:user).permit(:name, :email, :password, :password_confirmation, :icon)
+end
+  
 
   # ログイン必須
   def require_login

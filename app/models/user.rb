@@ -1,6 +1,10 @@
 class User < ApplicationRecord
   # パスワード認証
   has_secure_password
+validates :name, presence: true
+  validates :email, presence: true, uniqueness: true
+  validates :password, length: { minimum: 6 }, confirmation: true
+  validates :password_confirmation, presence: true
 
   # プロフィールアイコン
   has_one_attached :icon
