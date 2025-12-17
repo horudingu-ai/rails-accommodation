@@ -1,33 +1,27 @@
-<h1>アカウント情報の編集</h1>
+<!-- app/views/users/edit.html.erb -->
+<h1>プロフィール編集</h1>
 
-<%= form_with model: @user, local: true do |f| %>
-  <div>
-    <%= f.label :name, "名前" %><br>
-    <%= f.text_field :name %>
-  </div>
+<%= form_with model: @user, url: user_path(@user), method: :patch, local: true do |f| %>
 
-  <div>
+  <p>
+    <%= f.label :name, "ユーザー名" %><br>
+    <%= f.text_field :name, required: true %>
+  </p>
+
+  <p>
     <%= f.label :email, "メールアドレス" %><br>
-    <%= f.email_field :email %>
-  </div>
+    <%= f.email_field :email, required: true %>
+  </p>
 
-  <div>
+  <p>
     <%= f.label :password, "パスワード" %><br>
     <%= f.password_field :password %>
-  </div>
+  </p>
 
   <div>
-    <%= f.label :password_confirmation, "パスワード確認" %><br>
+    <%= f.label :password_confirmation, "確認用パスワード" %><br>
     <%= f.password_field :password_confirmation %>
   </div>
 
- <div class="field">
-  <%= f.label :icon, "プロフィール画像" %><br>
-  <%= f.file_field :icon, accept: "image/*" %>
-</div>
-
-
-  <div>
-    <%= f.submit "更新" %>
-  </div>
+  <%= f.submit "更新する" %>
 <% end %>

@@ -1,23 +1,31 @@
 class User < ApplicationRecord
-  # パスワード認証
   has_secure_password
-validates :name, presence: true
+
+  # 基本情報
+  validates :name, presence: true
   validates :email, presence: true, uniqueness: true
-  validates :password, length: { minimum: 6 }, confirmation: true
-  validates :password_confirmation, presence: true
+
+  # パスワード
+  validates :password,
+    presence: true,
+    on: :create
+
+  validates :password,
+    confirmation: true,
+    allow_nil: true   # ← 編集時に未入力なら無視
+
+  validates :password_confirmation,
+    presence: true,
+    if: -> { password.present? }  # ← パスワード入力時のみ必須
 
   # プロフィールアイコン
   has_one_attached :icon
 
-  # バリデーション
-  validates :email, presence: true, uniqueness: true
-  validates :name, presence: true
-
-  # 関連付け
+  # 関連
   has_many :rooms, dependent: :destroy
   has_many :reservations, dependent: :destroy
 
-  # デフォルトアイコン設定
+  # デフォルトアイコン
   after_commit :attach_default_icon, on: :create
 
   private
