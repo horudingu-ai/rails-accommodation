@@ -56,10 +56,13 @@ end
 
 def update
   @user = current_user
+  Rails.logger.debug "params[:user] = #{params[:user].inspect}"
 
   if @user.update(user_params)
+    Rails.logger.debug "icon attached? => #{@user.icon.attached?}"
     redirect_to rooms_path, notice: "プロフィールを更新しました"
   else
+    Rails.logger.debug @user.errors.full_messages
     render :edit, status: :unprocessable_entity
   end
 end
@@ -75,7 +78,9 @@ def user_params
     :name,
     :email,
     :password,
-    :password_confirmation
+    :password_confirmation,
+    :icon,
+    :introduction
   )
 end
 
