@@ -67,6 +67,10 @@ def update
   end
 end
 
+# アカウントページ
+def account
+  @user = current_user
+end
 
 
 

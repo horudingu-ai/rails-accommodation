@@ -14,6 +14,10 @@ post "/signup", to: "users#create"
   # ユーザー
   resources :users, only: [:show, :edit, :update]
 
+  #アカウントページ
+get "/account", to: "users#account", as: :account
+
+
   # rooms
   resources :rooms, only: [:index, :show, :new, :create] do
     collection do
@@ -25,3 +29,4 @@ post "/signup", to: "users#create"
   # 予約一覧・詳細
   resources :reservations, only: [:index, :show]
 end
+

@@ -1,32 +1,47 @@
-<h1>施設検索結果</h1>
+<h1>施設検索</h1>
 
-<table>
-  <thead>
-    <tr>
-      <th>画像</th>
-      <th>施設名</th>
-      <th>紹介文</th>
-      <th>料金</th>
-    </tr>
-  </thead>
-  <tbody>
+<%= form_with url: search_rooms_path, method: :get, local: true do %>
+
+  <!-- エリア検索 -->
+  <div>
+    <label>エリア</label><br>
+    <%= select_tag :area,
+          options_for_select(
+            ["東京", "大阪", "京都", "札幌"],
+            params[:area]
+          ),
+          include_blank: "選択してください" %>
+  </div>
+
+  <br>
+
+  <!-- フリーワード検索 -->
+  <div>
+    <label>フリーワード</label><br>
+    <%= text_field_tag :keyword, params[:keyword],
+          placeholder: "施設名・施設詳細で検索" %>
+  </div>
+
+  <br>
+
+  <%= submit_tag "検索する" %>
+
+<% end %>
+
+<hr>
+
+<h2>検索結果</h2>
+
+<% if @rooms.any? %>
+  <ul>
     <% @rooms.each do |room| %>
-      <tr>
-        <td>
-          <% if room.image&.attached? %>
-            <%= image_tag room.image, size: "100x100" %>
-          <% else %>
-            画像なし
-          <% end %>
-        </td>
-        <td>
-          <!-- 施設名をクリックすると予約フォームへ遷移 -->
-          <%= link_to room.name, new_room_reservation_path(room) %>
-        </td>
-        <td><%= room.detail %></td>
-        <td><%= room.price %>円</td>
-      </tr>
+      <li>
+        <strong><%= room.name %></strong><br>
+        <%= room.address %><br>
+        <%= truncate(room.description, length: 60) %>
+      </li>
     <% end %>
-  </tbody>
-</table>
-
+  </ul>
+<% else %>
+  <p>該当する施設はありません</p>
+<% end %>
