@@ -30,7 +30,7 @@
 
         <td><%= room.detail %></td>
         <td><%= number_to_currency(room.price, unit: "¥") %></td>
-        <td><%= room.created_at.to_date %></td>
+        <td><%= room.created_at.strftime("%Y/%m/%d") %> </td>
 
         <td>
          <td>

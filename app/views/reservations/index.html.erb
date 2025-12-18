@@ -40,15 +40,15 @@
           </td>
 
           <td>
-            <%= reservation.check_in.strftime("%Y-%m-%d") %>
+            <%= reservation.check_in.strftime("%Y/%m/%d") %>
           </td>
 
           <td>
-            <%= reservation.check_out.strftime("%Y-%m-%d") %>
+            <%= reservation.check_out.strftime("%Y/%m/%d") %>
           </td>
 
           <td>
-            <%= reservation.created_at.strftime("%Y-%m-%d %H:%M") %>
+            <%= reservation.created_at.strftime("%Y/%m/%d %H:%M") %>
           </td>
         </tr>
       <% end %>
