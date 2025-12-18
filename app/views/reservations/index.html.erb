@@ -1,0 +1,59 @@
+<h1>予約一覧</h1>
+
+<% if @reservations.any? %>
+  <table border="1" cellpadding="8" cellspacing="0" width="100%">
+    <thead>
+      <tr>
+        <th>施設画像</th>
+        <th>施設名</th>
+        <th>紹介文</th>
+        <th>合計料金</th>
+        <th>チェックイン</th>
+        <th>チェックアウト</th>
+        <th>予約確定日時</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @reservations.each do |reservation| %>
+        <tr>
+          <td>
+            <% if reservation.room&.image&.attached? %>
+              <%= image_tag reservation.room.image,
+                    style: "width:80px; height:80px; object-fit: cover;" %>
+            <% else %>
+              <%= image_tag "default_room.png",
+                    style: "width:80px; height:80px; object-fit: cover;" %>
+            <% end %>
+          </td>
+
+          <td>
+            <%= link_to reservation.room.name, room_path(reservation.room) %>
+          </td>
+
+          <td>
+            <%= reservation.room.detail %>
+          </td>
+
+          <td>
+            <%= number_to_currency(reservation.total_price, unit: "¥") %>
+          </td>
+
+          <td>
+            <%= reservation.check_in.strftime("%Y/%m/%d") %>
+          </td>
+
+          <td>
+            <%= reservation.check_out.strftime("%Y/%m/%d") %>
+          </td>
+
+          <td>
+            <%= reservation.created_at.strftime("%Y/%m/%d %H:%M") %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>まだ予約はありません。</p>
+<% end %>

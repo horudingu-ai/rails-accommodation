@@ -1,0 +1,85 @@
+<h1>施設検索</h1>
+
+<%= form_with url: search_rooms_path, method: :get, local: true do %>
+
+  <!-- エリア検索 -->
+  <div>
+    <label>エリア</label><br>
+    <%= select_tag :area,
+          options_for_select(
+            ["東京", "大阪", "京都", "札幌"],
+            params[:area]
+          ),
+          include_blank: "選択してください" %>
+  </div>
+
+  <br>
+
+  <!-- フリーワード検索 -->
+  <div>
+    <label>フリーワード</label><br>
+    <%= text_field_tag :keyword, params[:keyword],
+          placeholder: "施設名・施設詳細で検索" %>
+  </div>
+
+  <br>
+
+  <%= submit_tag "検索する" %>
+
+<% end %>
+
+<hr>
+
+<h2>検索結果</h2>
+
+<!-- 検索条件 -->
+<p>
+  <% if params[:area].present? %>
+    エリア：<strong><%= params[:area] %></strong>
+  <% end %>
+
+  <% if params[:keyword].present? %>
+    ／ キーワード：<strong><%= params[:keyword] %></strong>
+  <% end %>
+</p>
+
+<hr>
+
+<!-- 合計件数 -->
+<p>
+  <strong>検索結果：</strong>
+  <%= @rooms_count %> 件
+</p>
+
+<hr>
+
+<!-- 施設一覧 -->
+<% if @rooms.any? %>
+  <% @rooms.each do |room| %>
+    <div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 15px;">
+      
+      <h2><%= room.name %></h2>
+
+      <p>
+        <strong>住所：</strong>
+        <%= room.address %>
+      </p>
+
+      <p>
+        <strong>施設詳細：</strong><br>
+        <%= simple_format(room.detail) %>
+      </p>
+
+      <p>
+        <strong>宿泊料金：</strong>
+        ¥<%= number_with_delimiter(room.price) %> / 日
+      </p>
+
+      <%= link_to "詳細を見る", room_path(room),
+          style: "padding:6px 10px; background:#007bff; color:white; border-radius:4px; text-decoration:none;" %>
+
+    </div>
+  <% end %>
+<% else %>
+  <p>該当する施設はありません。</p>
+<% end %>

@@ -1,0 +1,18 @@
+<h1>予約確認</h1>
+
+<p><strong>施設名:</strong> <%= @reservation.room.name %></p>
+<p>
+  チェックイン日：
+  <%= @reservation.check_in.strftime("%Y/%m/%d") %>
+</p>
+
+<p>
+  チェックアウト日：
+  <%= @reservation.check_out.strftime("%Y/%m/%d") %>
+</p>
+
+<p><strong>チェックアウト日:</strong> <%= @reservation.check_out %></p>
+<p><strong>宿泊日数:</strong> <%= (@reservation.check_out - @reservation.check_in).to_i %>泊</p>
+<p><strong>人数:</strong> <%= @reservation.guests %>人</p>
+<p><strong>合計料金:</strong> <%= @reservation.total_price %>円</p>
+<p><strong>予約確定日時:</strong> <%= @reservation.created_at.strftime("%Y/%m/%d %H:%M") %></p>

@@ -1,0 +1,17 @@
+<h1><%= @room.name %></h1>
+
+<% if @room.image&.attached? %>
+  <%= image_tag @room.image, style: "width:500px; height:500px; object-fit:cover; border-radius:8px;" %>
+<% else %>
+  <p>画像はありません</p>
+<% end %>
+
+<p><strong>紹介文:</strong> <%= @room.detail %></p>
+<p><strong>料金:</strong> <%= number_to_currency(@room.price, unit: "¥") %> / 1人1泊</p>
+<p><strong>作成日:</strong> <%= @room.created_at.strftime("%Y/%m/%d") %></p>
+
+<%= link_to "予約する", new_room_reservation_path(@room), class: "reserve-btn" %>
+
+<%= link_to " 前のページに戻る",
+      (request.referer || rooms_path),
+      style: "display:inline-block; margin-top:20px; color:#007bff; text-decoration:none;" %>

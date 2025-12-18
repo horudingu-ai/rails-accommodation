@@ -1,14 +1,32 @@
 Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  # ルート
+  root "users#login_form"
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
-  get "up" => "rails/health#show", as: :rails_health_check
+# ユーザー登録
+get  "/signup", to: "users#new"
+post "/signup", to: "users#create"
 
-  # Render dynamic PWA files from app/views/pwa/*
-  get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
-  get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
+  # ログイン・ログアウト
+  get    "/login",  to: "users#login_form", as: "login"
+  post   "/login",  to: "users#login"
+  delete "/logout", to: "users#logout", as: "logout"
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  # ユーザー
+  resources :users, only: [:show, :edit, :update]
+
+  #アカウントページ
+get "/account", to: "users#account", as: :account
+
+
+  # rooms
+  resources :rooms, only: [:index, :show, :new, :create] do
+    collection do
+      get :search
+    end
+    resources :reservations, only: [:new, :create]
+  end
+
+  # 予約一覧・詳細
+  resources :reservations, only: [:index, :show]
 end
+

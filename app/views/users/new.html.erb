@@ -1,0 +1,25 @@
+<!-- app/views/users/new.html.erb -->
+<h1>新規登録</h1>
+
+<%= form_with model: @user, url: signup_path, local: true do |f| %>
+
+  <p>
+    <%= f.label :name, "ユーザー名" %><br>
+    <%= f.text_field :name, required: true %>
+  </p>
+
+  <p>
+    <%= f.label :email, "メールアドレス" %><br>
+    <%= f.email_field :email, required: true %>
+  </p>
+
+  <p>
+    <%= f.label :password, "パスワード" %><br>
+    <%= f.password_field :password, required: true %>
+  </p>
+ <div>
+    <%= f.label :password_confirmation, "確認用パスワード" %><br>
+    <%= f.password_field :password_confirmation, required: true %>
+  </div>
+  <%= f.submit "登録する" %>
+<% end %>

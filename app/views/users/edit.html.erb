@@ -1,0 +1,41 @@
+<!-- app/views/users/edit.html.erb -->
+<h1>プロフィール編集</h1>
+
+<% if @user.errors.any? %>
+  <div style="color: red;">
+    <ul>
+      <% @user.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: @user,
+              local: true,
+              html: { multipart: true } do |f| %>
+
+  <p>
+    <%= f.label :name, "ユーザー名" %><br>
+    <%= f.text_field :name, required: true %>
+  </p>
+
+  <p>
+    <%= f.label :email, "メールアドレス" %><br>
+    <%= f.email_field :email, required: true %>
+  </p>
+
+  
+
+  <p>
+    <%= f.label :password, "パスワード（変更する場合のみ）" %><br>
+    <%= f.password_field :password %>
+  </p>
+
+  <p>
+    <%= f.label :password_confirmation, "確認用パスワード" %><br>
+    <%= f.password_field :password_confirmation %>
+  </p>
+
+  <%= f.submit "更新する" %>
+<% end %>

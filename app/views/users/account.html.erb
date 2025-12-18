@@ -1,0 +1,11 @@
+<h1>アカウント</h1>
+
+<div style="max-width: 600px; margin: auto;">
+  <p><strong>メールアドレス：</strong><%= @user.email %></p>
+  <p><strong>パスワード：</strong>********</p>
+
+  <div style="margin-top: 16px;">
+    <%= link_to "プロフィールへ", user_path(@user),
+      style: "padding:8px 12px; background:#007bff; color:white; border-radius:5px; text-decoration:none;" %>
+  </div>
+</div>

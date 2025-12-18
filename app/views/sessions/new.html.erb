@@ -1,0 +1,26 @@
+<h1>施設登録</h1>
+
+<%= form_with model: @room, local: true do |f| %>
+  <p>
+    <%= f.label :name, "施設名" %>
+    <%= f.text_field :name %>
+  </p>
+
+  <p>
+    <%= f.label :description, "説明" %>
+    <%= f.text_area :description %>
+  </p>
+
+  <p>
+    <%= f.label :price, "料金" %>
+    <%= f.number_field :price %>
+  </p>
+
+  <p>
+    <%= f.label :address, "住所" %>
+    <%= f.text_field :address %>
+  </p>
+
+  <%= f.submit "登録する" %>
+<% end %>
+
