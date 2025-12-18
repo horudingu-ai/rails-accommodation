@@ -8,7 +8,7 @@
 
 <p><strong>紹介文:</strong> <%= @room.detail %></p>
 <p><strong>料金:</strong> <%= number_to_currency(@room.price, unit: "¥") %> / 1人1泊</p>
-<p><strong>作成日:</strong> <%= @room.created_at.to_date %></p>
+<p><strong>作成日:</strong> <%= @room.created_at.strftime("%Y/%m/%d") %></p>
 
 <%= link_to "予約する", new_room_reservation_path(@room), class: "reserve-btn" %>
 
